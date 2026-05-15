@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_NAME: sentence-transformers/all-MiniLM-L6-v2
+      ENV: development
+      LOG_LEVEL: INFO
+    volumes:
+      # Mount source for hot-reload in development
+      - ./app:/app/app
+      - ./src:/app/src
